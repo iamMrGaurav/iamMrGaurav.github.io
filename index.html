@@ -9,17 +9,27 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+    <svg class="sun-icon" viewBox="0 0 24 24" style="display: none;">
+      <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+    </svg>
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+    </svg>
+  </button>
+
   <div class="container">
     <header class="header">
       <div class="header-content">
         <img src="images/john.png" alt="Gaurav Poudel" class="profile-img">
         <div class="header-text">
-          <p class="greeting">"You are only entitled to the action, never to its fruits.” ― Bhagavad Gita</p>
+          <p class="greeting">"fall down seven times, stand up eight” ― 七転び八起き</p>
           <h1 class="name">Gaurav Poudel <span class="initials">GP</span></h1>
-          <p class="tagline">Software Engineer II </p>
+          <p class="tagline">Software Engineer II</p>
           <div class="vibe-check">
             <span class="status-dot"></span>
-            <span>available for collabs</span>
+            <span>happy to connect :)</span>
           </div>
         </div>
       </div>
@@ -43,7 +53,7 @@
       </a>
     </div>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> About</h2>
       <p class="bio">
         Software Engineer with nearly 3 years of experience and a First Class Honors Degree in Computing from London Metropolitan University, with a demonstrated history of working in the internet industry across fast-paced startups in Bengaluru.
@@ -59,33 +69,8 @@
       </a>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Work</h2>
-
-      <div class="work-entry">
-        <div class="work-header" onclick="this.parentElement.classList.toggle('expanded')">
-          <img src="images/vinsmart_future_logo.jpeg" alt="Vinsmart Future" class="company-logo">
-          <div class="work-info">
-            <div class="work-company">
-              <a href="https://www.linkedin.com/company/vinsmart-future/posts/?feedView=all" target="_blank">Vinsmart Future</a>
-              <svg class="external-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M7 17L17 7M17 7H7M17 7V17"/>
-              </svg>
-            </div>
-            <div class="work-role">Software Engineer II  · onsite · Bengalaru, India </div>
-          </div>
-          <div class="work-date">Jun 2026 – Present</div>
-          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
-        </div>
-        <div class="work-details">
-          <ul>
-            <li>Building Vietnam largest ride hailing app GSM.</li>
-          </ul>
-          <div class="tech-stack"><strong>Tech:</strong> Golang, Python, MySQL, MongoDB, Redis, Grafana, Prometheus, AWS, Azure, GCP, RAG</div>
-        </div>
-      </div>
 
       <div class="work-entry">
         <div class="work-header" onclick="this.parentElement.classList.toggle('expanded')">
@@ -97,7 +82,7 @@
                 <path d="M7 17L17 7M17 7H7M17 7V17"/>
               </svg>
             </div>
-            <div class="work-role">Software Engineer  · Bengalaru, India</div>
+            <div class="work-role">Software Engineer · Bengaluru, India</div>
           </div>
           <div class="work-date">Nov 2025 – Jun 2026</div>
           <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -124,7 +109,7 @@
                 <path d="M7 17L17 7M17 7H7M17 7V17"/>
               </svg>
             </div>
-            <div class="work-role">Software Engineer · remote · Bengalaru, India</div>
+            <div class="work-role">Software Engineer · Remote · Bengaluru, India</div>
           </div>
           <div class="work-date">Feb 2025 – Sept 2025</div>
           <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -151,7 +136,7 @@
                 <path d="M7 17L17 7M17 7H7M17 7V17"/>
               </svg>
             </div>
-            <div class="work-role">Software Engineer · remote · Bengalaru, India</div>
+            <div class="work-role">Software Engineer · Remote · Bengaluru, India</div>
           </div>
           <div class="work-date">Aug 2023 – Feb 2025</div>
           <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -181,7 +166,7 @@
                 <path d="M7 17L17 7M17 7H7M17 7V17"/>
               </svg>
             </div>
-            <div class="work-role">Flutter Developer · remote · Intern</div>
+            <div class="work-role">Flutter Developer · Intern · Pokhara, Nepal</div>
           </div>
           <div class="work-date">Nov 2021 – Jan 2022</div>
           <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -199,10 +184,10 @@
       </div>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Education</h2>
       <div class="edu-entry">
-        <img src="images/london_met.svg" alt="London Metropolitan University" class="edu-logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqdchLeljz9Fs8tUOV0fEQcGETC5X4DD3kqX59eVbqQ&s=10" alt="London Metropolitan University" class="edu-logo">
         <div class="edu-info">
           <div class="edu-school">London Metropolitan University</div>
           <div class="edu-degree">B.Sc. (Hons) in Computing</div>
@@ -211,7 +196,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Skills</h2>
       <div class="skills-list">
         <span class="skill">Go</span>
@@ -236,7 +221,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Certifications</h2>
       <div class="cert-entry">
         <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" class="cert-logo">
@@ -248,7 +233,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Writing</h2>
       <a href="https://medium.com/@gauravpaudel2013/unlocking-the-power-of-cron-jobs-and-advisory-locks-in-go-a-comprehensive-guide-661376339ec5" target="_blank" class="writing-item">
         <div class="writing-title">Cron Jobs and Advisory Locks in Go</div>
@@ -268,7 +253,7 @@
       </a>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Shots</h2>
       <p class="bio" style="margin-bottom: 16px;">Capturing moments from my treks across the Himalayas.</p>
       <div class="photos-grid">
@@ -281,7 +266,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="fade-in">
       <h2 class="section-title"><span class="section-emoji">></span> Get in Touch</h2>
       <div class="contact-links">
         <a href="mailto:gauravpaudel2013@gmail.com" class="contact-link">gauravpaudel2013@gmail.com</a>
@@ -312,51 +297,14 @@
     </footer>
   </div>
 
-  <!-- Spotify-style Music Player -->
-  <div class="spotify-player">
-    <audio id="backgroundMusic" loop>
-      <source src="audio/blue.mp3" type="audio/mpeg">
-    </audio>
-    <div class="spotify-card">
-      <div class="spotify-album-art">
-        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-      </div>
-      <div class="spotify-info">
-        <div class="spotify-track">Blue</div>
-        <div class="spotify-artist">Yung Kai</div>
-        <div class="spotify-progress-container">
-          <span class="spotify-time" id="currentTime">0:00</span>
-          <div class="spotify-progress" id="progressBar">
-            <div class="spotify-progress-fill" id="progressFill"></div>
-          </div>
-          <span class="spotify-time" id="duration">0:00</span>
-        </div>
-      </div>
-      <div class="spotify-controls">
-        <button class="spotify-btn secondary" id="muteBtn" title="Mute">
-          <svg class="volume-icon" viewBox="0 0 24 24" width="16" height="16">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-          </svg>
-          <svg class="mute-icon" viewBox="0 0 24 24" width="16" height="16" style="display: none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-        <button class="spotify-btn play-btn" id="playPauseBtn" title="Play">
-          <svg class="play-icon" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="pause-icon" viewBox="0 0 24 24" style="display: none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-        <div class="spotify-visualizer" id="visualizer">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-      </div>
-    </div>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <img id="lightboxImg" src="" alt="Photo">
   </div>
 
   <script src="js/main.js"></script>

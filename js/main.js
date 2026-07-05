@@ -1,66 +1,78 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const audio = document.getElementById('backgroundMusic');
-  const playPauseBtn = document.getElementById('playPauseBtn');
-  const playIcon = document.querySelector('.play-icon');
-  const pauseIcon = document.querySelector('.pause-icon');
-  const muteBtn = document.getElementById('muteBtn');
-  const volumeIcon = document.querySelector('.volume-icon');
-  const muteIcon = document.querySelector('.mute-icon');
-  const visualizer = document.getElementById('visualizer');
-  const progressFill = document.getElementById('progressFill');
-  const progressBar = document.getElementById('progressBar');
-  const currentTimeDisplay = document.getElementById('currentTime');
-  const durationDisplay = document.getElementById('duration');
+  // 1. Staggered fade-in animations on scroll
+  const fadeElements = document.querySelectorAll('.fade-in');
 
-  function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = Math.floor(seconds % 60);
-    return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+  // Add staggered delays
+  fadeElements.forEach((el, index) => {
+    el.style.transitionDelay = `${index * 0.1}s`;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeElements.forEach(el => observer.observe(el));
+
+  // 2. Dark/Light mode toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+
+  // Default to dark theme, or use saved preference
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+  updateToggleIcon(savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateToggleIcon(next);
+  });
+
+  function updateToggleIcon(theme) {
+    const sunIcon = themeToggle.querySelector('.sun-icon');
+    const moonIcon = themeToggle.querySelector('.moon-icon');
+    if (theme === 'dark') {
+      sunIcon.style.display = 'block';
+      moonIcon.style.display = 'none';
+    } else {
+      sunIcon.style.display = 'none';
+      moonIcon.style.display = 'block';
+    }
   }
 
-  function updateTimeDisplay() {
-    currentTimeDisplay.textContent = formatTime(audio.currentTime);
-    durationDisplay.textContent = formatTime(audio.duration || 0);
+  // 3. Photo lightbox
+  const photos = document.querySelectorAll('.photo');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  photos.forEach(photo => {
+    photo.addEventListener('click', () => {
+      const bgImage = photo.style.backgroundImage;
+      const url = bgImage.slice(5, -2);
+      lightboxImg.src = url;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
   }
-
-  audio.addEventListener('loadedmetadata', updateTimeDisplay);
-
-  playPauseBtn.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play();
-      playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
-      visualizer.classList.add('playing');
-    } else {
-      audio.pause();
-      playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
-      visualizer.classList.remove('playing');
-    }
-  });
-
-  muteBtn.addEventListener('click', () => {
-    if (audio.muted) {
-      audio.muted = false;
-      volumeIcon.style.display = 'block';
-      muteIcon.style.display = 'none';
-    } else {
-      audio.muted = true;
-      volumeIcon.style.display = 'none';
-      muteIcon.style.display = 'block';
-    }
-  });
-
-  audio.addEventListener('timeupdate', () => {
-    const percentage = (audio.currentTime / audio.duration) * 100;
-    progressFill.style.width = `${percentage}%`;
-    updateTimeDisplay();
-  });
-
-  progressBar.addEventListener('click', (e) => {
-    const rect = progressBar.getBoundingClientRect();
-    const clickPosition = e.clientX - rect.left;
-    const percentage = clickPosition / rect.width;
-    audio.currentTime = percentage * audio.duration;
-  });
 });
