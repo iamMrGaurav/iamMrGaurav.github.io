@@ -310,16 +310,15 @@ section:last-of-type::after {
 }
 
 .work-company a {
-  font-weight: 500;
-  font-size: 13px;
-  color: var(--text-muted);
+  font-weight: 600;
+  font-size: inherit;
+  color: inherit;
   text-decoration: none;
 }
 
-.work-company a::before {
-  content: "·";
-  margin-right: 8px;
+.company-sep {
   color: var(--text-muted);
+  font-weight: 400;
 }
 
 .external-link-icon {
