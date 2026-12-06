@@ -3,13 +3,10 @@ function copyEmail() {
   const email = 'gauravpaudel2013@gmail.com';
   navigator.clipboard.writeText(email).then(() => {
     const copiedText = document.getElementById('copiedText');
-    const copyBtn = document.getElementById('emailCopy');
     copiedText.classList.add('show');
-    copyBtn.classList.add('copied');
     setTimeout(() => {
       copiedText.classList.remove('show');
-      copyBtn.classList.remove('copied');
-    }, 1600);
+    }, 2000);
   });
 }
 

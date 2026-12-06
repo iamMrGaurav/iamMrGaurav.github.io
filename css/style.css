@@ -611,23 +611,10 @@ section:last-of-type::after {
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.copy-btn .copy-icon,
-.copy-btn .check-icon {
+.copy-btn .copy-icon {
   stroke: currentColor;
   width: 16px;
   height: 16px;
-}
-
-.copy-btn .check-icon {
-  display: none;
-}
-
-.copy-btn.copied .copy-icon {
-  display: none;
-}
-
-.copy-btn.copied .check-icon {
-  display: block;
 }
 
 .copy-btn:hover {
