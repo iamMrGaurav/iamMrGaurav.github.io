@@ -358,10 +358,6 @@ section:last-of-type::after {
   padding: 0 0 16px 52px;
 }
 
-.work-entry:first-of-type .work-details {
-  padding-left: 100px;
-}
-
 .work-entry.expanded .work-details {
   display: block;
 }
@@ -808,8 +804,7 @@ footer {
     width: 100%;
   }
 
-  .work-details,
-  .work-entry:first-of-type .work-details {
+  .work-details {
     padding-left: 0;
   }
 
