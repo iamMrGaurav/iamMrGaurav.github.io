@@ -728,6 +728,11 @@ footer {
   align-items: flex-start;
   gap: 12px;
   padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.thought-card:first-of-type {
+  border-top: 1px solid var(--border);
 }
 
 .thought-avatar {
