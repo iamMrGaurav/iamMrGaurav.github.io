@@ -723,17 +723,31 @@ footer {
   transform: translate(3px, -3px);
 }
 
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  background: var(--spotify-green);
-  transform: scaleX(0);
-  transform-origin: left;
-  z-index: 1000;
-  pointer-events: none;
+.thought-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.thought-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.thought-name {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.thought-text {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 /* Theme Toggle */
@@ -790,10 +804,6 @@ footer {
   .skill {
     opacity: 1;
     transform: none;
-  }
-
-  .scroll-progress {
-    display: none;
   }
 }
 
