@@ -250,35 +250,28 @@ section:last-of-type::after {
 .entity-logos {
   display: flex;
   align-items: center;
+  gap: 8px;
   flex-shrink: 0;
-  width: 64px;
-  height: 40px;
   margin-right: 12px;
-  position: relative;
 }
 
 .entity-logos img {
-  position: absolute;
-  top: 0;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2px solid var(--bg);
+  border: 1px solid var(--border);
   box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .entity-logos img:first-child {
-  left: 0;
-  z-index: 2;
   object-fit: contain;
   background: #fff;
 }
 
 .entity-logos img:last-child {
-  left: 24px;
-  z-index: 1;
-  object-fit: cover;
-  object-position: 18% 50%;
+  object-fit: contain;
+  padding: 6px;
   background: #2ecad8;
 }
 
@@ -367,7 +360,7 @@ section:last-of-type::after {
 }
 
 .work-entry:first-of-type .work-details {
-  padding-left: 76px;
+  padding-left: 100px;
 }
 
 .work-entry.expanded .work-details {
