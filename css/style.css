@@ -251,71 +251,35 @@ section:last-of-type::after {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  margin-right: 14px;
+  width: 64px;
+  height: 40px;
+  margin-right: 12px;
+  position: relative;
 }
 
 .entity-logos img {
+  position: absolute;
+  top: 0;
   width: 40px;
   height: 40px;
-  object-fit: contain;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-.entity-logos img:last-of-type {
-  width: 46px;
-  background: #2ecad8;
-  object-fit: cover;
-  margin-left: -8px;
-  z-index: 1;
-  box-shadow: -6px 0 10px rgba(0, 0, 0, 0.08);
-}
-
-.entity-join {
-  width: 16px;
-  height: 16px;
-  margin: 0 -10px;
-  z-index: 2;
   border-radius: 50%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  box-shadow: 0 0 0 2px var(--bg);
-  position: relative;
-  flex-shrink: 0;
+  border: 2px solid var(--bg);
+  box-sizing: border-box;
 }
 
-.entity-join::before,
-.entity-join::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: var(--text-muted);
-  transform: translate(-50%, -50%);
+.entity-logos img:first-child {
+  left: 0;
+  z-index: 2;
+  object-fit: contain;
+  background: #fff;
 }
 
-.entity-join::before {
-  width: 8px;
-  height: 1.5px;
-}
-
-.entity-join::after {
-  width: 1.5px;
-  height: 8px;
-}
-
-.entity-badge {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding: 2px 7px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  white-space: nowrap;
+.entity-logos img:last-child {
+  left: 24px;
+  z-index: 1;
+  object-fit: cover;
+  object-position: 18% 50%;
+  background: #2ecad8;
 }
 
 .work-entry {
@@ -340,18 +304,29 @@ section:last-of-type::after {
 
 .work-info {
   flex: 1;
+  min-width: 0;
 }
 
 .work-company {
   font-weight: 600;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
 }
 
 .work-company a {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-muted);
   text-decoration: none;
+}
+
+.work-company a::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--text-muted);
 }
 
 .external-link-icon {
@@ -392,7 +367,7 @@ section:last-of-type::after {
 }
 
 .work-entry:first-of-type .work-details {
-  padding-left: 102px;
+  padding-left: 76px;
 }
 
 .work-entry.expanded .work-details {
