@@ -557,16 +557,17 @@ section:last-of-type::after {
 .email-row {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .email-box {
   display: inline-flex;
   align-items: center;
+  height: 36px;
   background: var(--border);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 0 12px;
   font-size: 14px;
   color: var(--text);
 }
@@ -575,26 +576,33 @@ section:last-of-type::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 36px;
+  height: 36px;
   appearance: none;
   -webkit-appearance: none;
-  background: transparent;
-  border: none;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   padding: 0;
   cursor: pointer;
-  color: var(--text-secondary);
-}
-
-.copy-btn:hover .copy-icon {
-  stroke: var(--text);
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .copy-btn .copy-icon {
-  stroke: var(--text-secondary);
-  transition: stroke 0.2s;
+  stroke: currentColor;
+  width: 16px;
+  height: 16px;
+}
+
+.copy-btn:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
 }
 
 .copied-text {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font-size: 12px;
   opacity: 0;
   transition: opacity 0.3s;
