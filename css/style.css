@@ -85,6 +85,18 @@ a:hover {
 .header {
   margin-bottom: 24px;
   position: relative;
+  animation: rise-in 0.7s ease both;
+}
+
+.greeting { animation: rise-in 0.7s ease 0.08s both; }
+.name { animation: rise-in 0.7s ease 0.14s both; }
+.tagline { animation: rise-in 0.7s ease 0.2s both; }
+.vibe-check { animation: rise-in 0.7s ease 0.26s both; }
+.profile-img { animation: rise-in 0.7s ease both; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .header-content {
@@ -176,7 +188,8 @@ a:hover {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  transition: all 0.2s;
+  transition: background 0.2s, transform 0.15s ease;
+  will-change: transform;
 }
 
 .social-link:hover {
@@ -286,13 +299,16 @@ section:last-of-type::after {
 .work-header {
   display: flex;
   align-items: center;
-  padding: 16px 0;
+  padding: 16px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
   cursor: pointer;
   user-select: none;
+  transition: background 0.2s ease;
 }
 
 .work-header:hover {
-  opacity: 0.8;
+  background: var(--border);
 }
 
 .work-info {
@@ -354,12 +370,22 @@ section:last-of-type::after {
 }
 
 .work-details {
-  display: none;
-  padding: 0 0 16px 52px;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding: 0 0 0 52px;
+  transition: grid-template-rows 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.work-details-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .work-entry.expanded .work-details {
-  display: block;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  padding-bottom: 16px;
 }
 
 .work-details ul {
@@ -585,10 +611,23 @@ section:last-of-type::after {
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.copy-btn .copy-icon {
+.copy-btn .copy-icon,
+.copy-btn .check-icon {
   stroke: currentColor;
   width: 16px;
   height: 16px;
+}
+
+.copy-btn .check-icon {
+  display: none;
+}
+
+.copy-btn.copied .copy-icon {
+  display: none;
+}
+
+.copy-btn.copied .check-icon {
+  display: block;
 }
 
 .copy-btn:hover {
@@ -704,13 +743,27 @@ footer {
 /* Fade-in Animation */
 .fade-in {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Photo hover effect */

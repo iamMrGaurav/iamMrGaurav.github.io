@@ -92,12 +92,14 @@
           </svg>
         </div>
         <div class="work-details">
+          <div class="work-details-inner">
           <ul>
             <li>Redesigned GSM's airport driver queue in Ho Chi Minh City into a staged, automated system that fairly manages about 2,000 orders per day.</li>
             <li>Built a Grafana dashboard that exposed hidden ~5-second notification delays, traced the root cause to stale cache connections, and eliminated the lag by refreshing connections before they expired.</li>
             <li>Mentored interns on Simulation Project Co-Pilot, an AI harness over a RAG pipeline (Qdrant) that explains completed simulation runs with insights and graphs, then recommends follow-up questions from those results.</li>
           </ul>
           <div class="tech-stack"><strong>Tech:</strong> Golang, Thor, PostgreSQL, ClickHouse, Grafana, RAG, Qdrant, AI harness</div>
+          </div>
         </div>
       </div>
 
@@ -119,12 +121,14 @@
           </svg>
         </div>
         <div class="work-details">
+          <div class="work-details-inner">
           <ul>
             <li>Implemented an AutoPay system using Cashfree in Golang, increasing repeat payment rate from 30% to ~80% and generating ~1cr in additional monthly revenue.</li>
             <li>Built atomic game matchmaking algorithm with priority scoring, improving player retention by 25%.</li>
             <li>Built a Go-based notification scheduler that stores cron schedules in the database, automating time-based notifications and eliminating manual triggering.</li>
           </ul>
           <div class="tech-stack"><strong>Tech:</strong> Golang, MySQL, RabbitMQ, MongoDB, Redis, AWS</div>
+          </div>
         </div>
       </div>
 
@@ -146,12 +150,14 @@
           </svg>
         </div>
         <div class="work-details">
+          <div class="work-details-inner">
           <ul>
             <li>Improved WebSocket response time by 40% by migrating legacy PHP codebase to Node.js with Socket.IO and Redis.</li>
             <li>Built CI/CD pipeline with Azure and GitHub webhooks for AKS, cutting deployment time from 10 to 2 minutes on average, boosting efficiency by 80%.</li>
             <li>Set up end-to-end Ingress in AKS cluster, using web app routing and integrating Azure Key Vault for TLS certificates.</li>
           </ul>
           <div class="tech-stack"><strong>Tech:</strong> Node.js, Kubernetes, Azure, Redis, Microservices</div>
+          </div>
         </div>
       </div>
 
@@ -173,6 +179,7 @@
           </svg>
         </div>
         <div class="work-details">
+          <div class="work-details-inner">
           <ul>
             <li>Built pricing service microservice in Golang calculating usage for video conferencing, messaging, co-browsing, live streaming, and recording within 1.5 months. Exposed API Prometheus metrics and created Grafana dashboard for monitoring.</li>
             <li>Integrated HashiCorp Vault into a Kubernetes cluster using Helm, ArgoCD, and Terraform with GCS backend, eliminating 100% of hardcoded secrets across microservices. <a href="https://medium.com/@gauravpaudel2013/integrate-hashi-corp-vault-with-gcs-backend-using-terraform-and-helm-in-k8s-cluster-f45c13b4c658" target="_blank">Read more</a></li>
@@ -182,6 +189,7 @@
             <li>Deployed ArgoCD for Continuous Deployment in Kubernetes, reducing deployment errors by 60% and streamlining application delivery.</li>
           </ul>
           <div class="tech-stack"><strong>Tech:</strong> Golang, Java, Node.js, Flutter, Kubernetes, PostgreSQL, AWS, GCP, ArgoCD, Helm</div>
+          </div>
         </div>
       </div>
 
@@ -203,12 +211,14 @@
           </svg>
         </div>
         <div class="work-details">
+          <div class="work-details-inner">
           <ul>
             <li>Created HTML editor application UI with intuitive user experience.</li>
             <li>Developed examination app achieving 100K+ downloads on Play Store. <a href="https://play.google.com/store/apps/details?id=drivingexamnepal.app" target="_blank">View on Play Store</a></li>
             <li>Designed responsive app interfaces for book reading platform and Python script execution tool.</li>
           </ul>
           <div class="tech-stack"><strong>Tech:</strong> Flutter, WordPress, Adobe XD</div>
+          </div>
         </div>
       </div>
     </section>
@@ -305,10 +315,13 @@
       <div class="contact-links">
         <div class="email-row">
           <span class="email-box" id="emailText">gauravpaudel2013@gmail.com</span>
-          <button class="copy-btn" type="button" onclick="copyEmail()" title="Copy email" aria-label="Copy email">
+          <button class="copy-btn" type="button" id="emailCopy" onclick="copyEmail()" title="Copy email" aria-label="Copy email">
             <svg class="copy-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 13l4 4L19 7"/>
             </svg>
           </button>
           <span class="copied-text" id="copiedText">Copied!</span>

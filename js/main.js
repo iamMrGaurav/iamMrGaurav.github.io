@@ -3,10 +3,13 @@ function copyEmail() {
   const email = 'gauravpaudel2013@gmail.com';
   navigator.clipboard.writeText(email).then(() => {
     const copiedText = document.getElementById('copiedText');
+    const copyBtn = document.getElementById('emailCopy');
     copiedText.classList.add('show');
+    copyBtn.classList.add('copied');
     setTimeout(() => {
       copiedText.classList.remove('show');
-    }, 2000);
+      copyBtn.classList.remove('copied');
+    }, 1600);
   });
 }
 
@@ -86,5 +89,20 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeLightbox() {
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
+  }
+
+  // Subtle magnetic hover on social icons
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.social-link, .footer-social').forEach((icon) => {
+      icon.addEventListener('mousemove', (event) => {
+        const box = icon.getBoundingClientRect();
+        const x = event.clientX - box.left - box.width / 2;
+        const y = event.clientY - box.top - box.height / 2;
+        icon.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+      });
+      icon.addEventListener('mouseleave', () => {
+        icon.style.transform = '';
+      });
+    });
   }
 });
