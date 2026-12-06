@@ -469,8 +469,15 @@ section:last-of-type::after {
   background: var(--border);
   padding: 4px 12px;
   border-radius: 16px;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.45s ease;
   cursor: default;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.fade-in.visible .skill {
+  opacity: 1;
+  transform: none;
 }
 
 .skill:hover {
@@ -526,6 +533,11 @@ section:last-of-type::after {
   display: block;
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
+  transition: transform 0.25s ease, padding-left 0.25s ease;
+}
+
+.writing-item:hover {
+  padding-left: 8px;
 }
 
 .writing-item:first-of-type {
@@ -699,11 +711,29 @@ footer {
 
 .resume-link:hover {
   color: var(--spotify-green);
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .resume-link svg {
   stroke: currentColor;
+  transition: transform 0.25s ease;
+}
+
+.resume-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--spotify-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 1000;
+  pointer-events: none;
 }
 
 /* Theme Toggle */
@@ -756,9 +786,14 @@ footer {
     transition: none !important;
   }
 
-  .fade-in {
+  .fade-in,
+  .skill {
     opacity: 1;
     transform: none;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 }
 
