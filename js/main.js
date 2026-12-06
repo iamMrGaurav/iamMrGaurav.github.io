@@ -1,3 +1,15 @@
+// Copy email to clipboard
+function copyEmail() {
+  const email = 'gauravpaudel2013@gmail.com';
+  navigator.clipboard.writeText(email).then(() => {
+    const copiedText = document.getElementById('copiedText');
+    copiedText.classList.add('show');
+    setTimeout(() => {
+      copiedText.classList.remove('show');
+    }, 2000);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Staggered fade-in animations on scroll
   const fadeElements = document.querySelectorAll('.fade-in');

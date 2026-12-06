@@ -511,6 +511,47 @@ section:last-of-type::after {
   text-underline-offset: 2px;
 }
 
+.email-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.email-copy:hover {
+  color: var(--text);
+}
+
+.email-copy:hover .copy-icon {
+  stroke: var(--text);
+}
+
+.email-copy .copy-icon {
+  stroke: var(--text-muted);
+  transition: stroke 0.2s;
+}
+
+.copied-text {
+  position: absolute;
+  right: -60px;
+  color: var(--spotify-green);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.copied-text.show {
+  opacity: 1;
+}
+
 /* Footer with Social Icons */
 footer {
   border-top: 1px solid var(--border);
