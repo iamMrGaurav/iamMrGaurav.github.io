@@ -33,15 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
     skill.style.transitionDelay = `${index * 0.04}s`;
   });
 
-  const scrollProgress = document.getElementById('scrollProgress');
-  const updateScrollProgress = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? window.scrollY / max : 0;
-    scrollProgress.style.transform = `scaleX(${progress})`;
-  };
-  updateScrollProgress();
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-
   // 2. Dark/Light mode toggle
   const themeToggle = document.getElementById('themeToggle');
   const root = document.documentElement;
