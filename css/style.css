@@ -554,36 +554,41 @@ section:last-of-type::after {
   text-underline-offset: 2px;
 }
 
-.email-copy {
+.email-row {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  appearance: none;
-  -webkit-appearance: none;
+  gap: 10px;
+}
+
+.email-box {
+  display: inline-flex;
+  align-items: center;
   background: var(--border);
-  background-color: var(--border);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 12px;
-  cursor: pointer;
   font-size: 14px;
   color: var(--text);
-  font-family: inherit;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-  position: relative;
 }
 
-.email-copy:hover {
-  color: var(--text);
-  background: var(--bg);
-  border-color: var(--text-muted);
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-secondary);
 }
 
-.email-copy:hover .copy-icon {
+.copy-btn:hover .copy-icon {
   stroke: var(--text);
 }
 
-.email-copy .copy-icon {
+.copy-btn .copy-icon {
   stroke: var(--text-secondary);
   transition: stroke 0.2s;
 }
