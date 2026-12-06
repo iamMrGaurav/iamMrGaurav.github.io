@@ -691,10 +691,19 @@ footer {
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--spotify-green);
   text-decoration: underline;
   text-underline-offset: 2px;
   margin-top: 8px;
+}
+
+.resume-link:hover {
+  color: var(--spotify-green);
+  opacity: 0.8;
+}
+
+.resume-link svg {
+  stroke: currentColor;
 }
 
 /* Theme Toggle */
