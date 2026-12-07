@@ -92,40 +92,100 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
+  const stage = document.querySelector('.id-stage');
+  const hanger = document.getElementById('idHanger');
   const idGrab = document.getElementById('idGrab');
-  if (idGrab && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let pulling = false;
-    let startX = 0;
-    let startY = 0;
+  const strapL = document.getElementById('idStrapL');
+  const strapR = document.getElementById('idStrapR');
+  const clip = stage ? stage.querySelector('.id-clip') : null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const setPose = (x, y) => {
-      idGrab.style.transform = `translateY(${y}px) rotateX(${-y * 0.12}deg) rotateY(${x * 0.18}deg) rotate(${x * 0.05}deg)`;
+  if (stage && hanger && idGrab && strapL && strapR && clip) {
+    let angle = 0.12;
+    let vel = 0;
+    let x = 0;
+    let y = 0;
+    let vx = 0;
+    let vy = 0;
+    let dragging = false;
+    let lastPX = 0;
+    let lastPY = 0;
+    let lastT = performance.now();
+
+    const apply = () => {
+      const deg = angle * (180 / Math.PI);
+      hanger.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${deg}deg)`;
+
+      const stageBox = stage.getBoundingClientRect();
+      const clipBox = clip.getBoundingClientRect();
+      const sx = 260 / stageBox.width;
+      const sy = 560 / stageBox.height;
+      const cx = (clipBox.left + clipBox.width / 2 - stageBox.left) * sx;
+      const cy = (clipBox.top + clipBox.height / 2 - stageBox.top) * sy;
+      const sag = 18 + Math.max(0, y) * 0.12;
+      const left = 112;
+      const right = 148;
+      strapL.setAttribute('d', `M ${left} 0 Q ${(left + cx) / 2 - 10} ${(cy / 2) + sag} ${cx} ${cy}`);
+      strapR.setAttribute('d', `M ${right} 0 Q ${(right + cx) / 2 + 10} ${(cy / 2) + sag} ${cx} ${cy}`);
     };
 
-    idGrab.addEventListener('pointerdown', (event) => {
-      pulling = true;
-      idGrab.classList.add('is-pulling');
-      startX = event.clientX;
-      startY = event.clientY;
-      idGrab.setPointerCapture(event.pointerId);
-    });
+    apply();
 
-    idGrab.addEventListener('pointermove', (event) => {
-      if (!pulling) return;
-      const x = Math.max(-70, Math.min(70, event.clientX - startX));
-      const y = Math.max(0, Math.min(90, event.clientY - startY));
-      setPose(x, y);
-    });
+    if (!reduceMotion) {
+      const tick = (now) => {
+        const dt = Math.min(32, now - lastT) / 16.67;
+        lastT = now;
+        const t = now / 1000;
 
-    const release = () => {
-      if (!pulling) return;
-      pulling = false;
-      idGrab.classList.remove('is-pulling');
-      idGrab.style.transform = '';
-    };
+        if (!dragging) {
+          const idle = Math.sin(t * 0.85) * 0.0024;
+          vel += (-0.016 * angle + idle) * dt;
+          vel *= Math.pow(0.978, dt);
+          angle += vel * dt;
+          vx *= Math.pow(0.9, dt);
+          vy *= Math.pow(0.9, dt);
+          x += vx * dt;
+          y += vy * dt;
+          x += (0 - x) * 0.06 * dt;
+          y += (0 - y) * 0.08 * dt;
+        }
 
-    idGrab.addEventListener('pointerup', release);
-    idGrab.addEventListener('pointercancel', release);
+        apply();
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+
+      idGrab.addEventListener('pointerdown', (event) => {
+        dragging = true;
+        idGrab.classList.add('is-pulling');
+        lastPX = event.clientX;
+        lastPY = event.clientY;
+        idGrab.setPointerCapture(event.pointerId);
+      });
+
+      idGrab.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const dx = event.clientX - lastPX;
+        const dy = event.clientY - lastPY;
+        lastPX = event.clientX;
+        lastPY = event.clientY;
+        x = Math.max(-90, Math.min(90, x + dx));
+        y = Math.max(-20, Math.min(110, y + dy));
+        vx = dx;
+        vy = dy;
+        angle = Math.max(-0.55, Math.min(0.55, x * 0.006 + vx * 0.008));
+        vel = vx * 0.004;
+      });
+
+      const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        idGrab.classList.remove('is-pulling');
+      };
+
+      idGrab.addEventListener('pointerup', release);
+      idGrab.addEventListener('pointercancel', release);
+    }
   }
 
   // Subtle magnetic hover on social icons
