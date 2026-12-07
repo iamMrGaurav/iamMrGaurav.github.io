@@ -19,60 +19,50 @@
     </svg>
   </button>
 
-  <aside class="id-stage" aria-label="Hanging identity card">
-    <svg class="id-rope" viewBox="0 0 260 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#1b1b1b"/>
-          <stop offset="0.42" stop-color="#3f3f3f"/>
-          <stop offset="0.5" stop-color="#9a9a9a"/>
-          <stop offset="0.58" stop-color="#3f3f3f"/>
-          <stop offset="1" stop-color="#1b1b1b"/>
-        </linearGradient>
-      </defs>
-      <path id="idStrapL" fill="none" stroke="url(#strapShade)" stroke-width="16" stroke-linecap="round"/>
-      <path id="idStrapR" fill="none" stroke="url(#strapShade)" stroke-width="16" stroke-linecap="round"/>
-    </svg>
-    <div class="id-hanger" id="idHanger">
-      <div class="id-clip" aria-hidden="true">
-        <span class="id-clip-ring"></span>
-        <span class="id-clip-bar"></span>
-      </div>
-      <button class="id-grab" type="button" id="idGrab" aria-label="Drag Gaurav Poudel identity card">
-        <article class="id-card">
-          <span class="id-grommet"></span>
-          <span class="id-sheen"></span>
-          <div class="id-photo-wrap">
-            <img src="images/john.png" alt="Gaurav Poudel" class="id-photo">
-          </div>
-          <div class="id-meta">
-            <p class="id-kicker">Staff pass</p>
-            <p class="id-name">Gaurav Poudel</p>
-            <p class="id-role">Software Engineer II</p>
-            <p class="id-loc">Bengaluru</p>
-          </div>
-          <span class="id-bar" aria-hidden="true"></span>
-        </article>
-      </button>
-    </div>
-  </aside>
-
-  <div class="container">
-    <header class="header">
-      <div class="header-content">
-        <img src="images/john.png" alt="Gaurav Poudel" class="profile-img">
-        <div class="header-text">
-          <p class="greeting">"fall down seven times, stand up eight” ― 七転び八起き</p>
-          <h1 class="name">Gaurav Poudel <span class="initials">GP</span></h1>
-          <p class="tagline">Software Engineer II </p>
-          <div class="vibe-check">
-            <span class="status-dot"></span>
-            <span>git push -f life</span>
-          </div>
+  <header class="id-hero">
+    <aside class="id-stage" aria-label="Hanging identity card">
+      <svg class="id-rope" viewBox="0 0 280 540" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1b1b1b"/>
+            <stop offset="0.42" stop-color="#3f3f3f"/>
+            <stop offset="0.5" stop-color="#9a9a9a"/>
+            <stop offset="0.58" stop-color="#3f3f3f"/>
+            <stop offset="1" stop-color="#1b1b1b"/>
+          </linearGradient>
+        </defs>
+        <path id="idStrapL" fill="none" stroke="url(#strapShade)" stroke-width="15" stroke-linecap="round"/>
+        <path id="idStrapR" fill="none" stroke="url(#strapShade)" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+      <div class="id-hanger" id="idHanger">
+        <div class="id-clip" aria-hidden="true">
+          <span class="id-clip-ring"></span>
+          <span class="id-clip-bar"></span>
+        </div>
+        <div class="id-grab" id="idGrab" tabindex="0" role="button" aria-label="Drag Gaurav Poudel identity card">
+          <article class="id-card">
+            <span class="id-grommet"></span>
+            <span class="id-sheen"></span>
+            <p class="id-motto">七転び八起き</p>
+            <div class="id-photo-wrap">
+              <img src="images/john.png" alt="Gaurav Poudel" class="id-photo">
+            </div>
+            <div class="id-meta">
+              <div class="id-name-row">
+                <h1 class="id-name">Gaurav Poudel</h1>
+                <span class="id-initials">GP</span>
+              </div>
+              <p class="id-role">Software Engineer II</p>
+              <p class="id-vibe"><span class="status-dot"></span> git push -f life</p>
+              <p class="id-quote">“fall down seven times, stand up eight”</p>
+            </div>
+          </article>
         </div>
       </div>
-    </header>
+    </aside>
+  </header>
 
+  <div class="container">
     <div class="social-links">
       <a href="https://github.com/iamMrGaurav" target="_blank" class="social-link" title="GitHub">
         <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>

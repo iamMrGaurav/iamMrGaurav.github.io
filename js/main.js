@@ -118,13 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const stageBox = stage.getBoundingClientRect();
       const clipBox = clip.getBoundingClientRect();
-      const sx = 260 / stageBox.width;
-      const sy = 560 / stageBox.height;
+      const sx = 280 / stageBox.width;
+      const sy = 540 / stageBox.height;
       const cx = (clipBox.left + clipBox.width / 2 - stageBox.left) * sx;
       const cy = (clipBox.top + clipBox.height / 2 - stageBox.top) * sy;
-      const sag = 18 + Math.max(0, y) * 0.12;
-      const left = 112;
-      const right = 148;
+      const sag = 16 + Math.max(0, y) * 0.12;
+      const left = 122;
+      const right = 158;
       strapL.setAttribute('d', `M ${left} 0 Q ${(left + cx) / 2 - 10} ${(cy / 2) + sag} ${cx} ${cy}`);
       strapR.setAttribute('d', `M ${right} 0 Q ${(right + cx) / 2 + 10} ${(cy / 2) + sag} ${cx} ${cy}`);
     };
