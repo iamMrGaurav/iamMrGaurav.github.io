@@ -177,8 +177,167 @@ a:hover {
 .social-links {
   display: flex;
   gap: 16px;
-  margin-bottom: 48px;
+  margin-bottom: 24px;
   margin-top: 16px;
+}
+
+.id-card-section {
+  margin-bottom: 48px;
+}
+
+.id-rig {
+  position: relative;
+  width: min(100%, 220px);
+  margin: 0 auto;
+  padding-top: 72px;
+  perspective: 800px;
+}
+
+.id-lanyard {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 200px;
+  height: 90px;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.id-clip {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  width: 22px;
+  height: 14px;
+  transform: translateX(-50%);
+  border: 2px solid var(--text-muted);
+  border-radius: 4px;
+  background: var(--bg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.id-clip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 8px;
+  height: 10px;
+  transform: translateX(-50%);
+  border: 2px solid var(--text-muted);
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
+}
+
+.id-grab {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 50% 0;
+  user-select: none;
+  animation: id-sway 4.2s ease-in-out infinite;
+}
+
+.id-grab:active,
+.id-grab.is-pulling {
+  cursor: grabbing;
+  animation: none;
+}
+
+.id-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 28px 16px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--border) 70%, var(--bg)), var(--bg));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.id-slot {
+  position: absolute;
+  top: 10px;
+  width: 36px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.id-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.id-chip {
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #c9a227, #8a6d1a 55%, #e8d48b);
+}
+
+.id-brand {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.id-photo {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.id-meta {
+  width: 100%;
+  text-align: left;
+  margin-top: 12px;
+}
+
+.id-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.id-role {
+  font-size: 12px;
+  color: var(--spotify-green);
+  margin-top: 2px;
+}
+
+.id-loc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.id-hint {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@keyframes id-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
 }
 
 .social-link {
@@ -809,6 +968,10 @@ footer {
   .skill {
     opacity: 1;
     transform: none;
+  }
+
+  .id-grab {
+    animation: none;
   }
 }
 

@@ -92,6 +92,42 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
+  const idGrab = document.getElementById('idGrab');
+  if (idGrab && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let pulling = false;
+    let startX = 0;
+    let startY = 0;
+
+    const setPose = (x, y) => {
+      idGrab.style.transform = `translateY(${y}px) rotateX(${-y * 0.12}deg) rotateY(${x * 0.18}deg) rotate(${x * 0.05}deg)`;
+    };
+
+    idGrab.addEventListener('pointerdown', (event) => {
+      pulling = true;
+      idGrab.classList.add('is-pulling');
+      startX = event.clientX;
+      startY = event.clientY;
+      idGrab.setPointerCapture(event.pointerId);
+    });
+
+    idGrab.addEventListener('pointermove', (event) => {
+      if (!pulling) return;
+      const x = Math.max(-70, Math.min(70, event.clientX - startX));
+      const y = Math.max(0, Math.min(90, event.clientY - startY));
+      setPose(x, y);
+    });
+
+    const release = () => {
+      if (!pulling) return;
+      pulling = false;
+      idGrab.classList.remove('is-pulling');
+      idGrab.style.transform = '';
+    };
+
+    idGrab.addEventListener('pointerup', release);
+    idGrab.addEventListener('pointercancel', release);
+  }
+
   // Subtle magnetic hover on social icons
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.social-link, .footer-social').forEach((icon) => {
