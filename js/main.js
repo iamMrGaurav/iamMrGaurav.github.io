@@ -95,12 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const stage = document.querySelector('.id-stage');
   const hanger = document.getElementById('idHanger');
   const idGrab = document.getElementById('idGrab');
-  const strapL = document.getElementById('idStrapL');
-  const strapR = document.getElementById('idStrapR');
+  const strapIds = ['idStrapLBack', 'idStrapRBack', 'idStrapL', 'idStrapR', 'idStrapLSheen', 'idStrapRSheen'];
+  const straps = Object.fromEntries(strapIds.map((id) => [id, document.getElementById(id)]));
   const clip = stage ? stage.querySelector('.id-clip') : null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (stage && hanger && idGrab && strapL && strapR && clip) {
+  if (stage && hanger && idGrab && clip && strapIds.every((id) => straps[id])) {
     let angle = 0.12;
     let vel = 0;
     let x = 0;
@@ -122,11 +122,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const sy = 540 / stageBox.height;
       const cx = (clipBox.left + clipBox.width / 2 - stageBox.left) * sx;
       const cy = (clipBox.top + clipBox.height / 2 - stageBox.top) * sy;
-      const sag = 16 + Math.max(0, y) * 0.12;
-      const left = 122;
-      const right = 158;
-      strapL.setAttribute('d', `M ${left} 0 Q ${(left + cx) / 2 - 10} ${(cy / 2) + sag} ${cx} ${cy}`);
-      strapR.setAttribute('d', `M ${right} 0 Q ${(right + cx) / 2 + 10} ${(cy / 2) + sag} ${cx} ${cy}`);
+      const sag = 22 + Math.max(0, y) * 0.16;
+      const left = 78;
+      const right = 202;
+      const dL = `M ${left} 8 Q ${(left + cx) / 2 - 18} ${(cy / 2) + sag} ${cx} ${cy}`;
+      const dR = `M ${right} 8 Q ${(right + cx) / 2 + 18} ${(cy / 2) + sag} ${cx} ${cy}`;
+      ['idStrapLBack', 'idStrapL', 'idStrapLSheen'].forEach((id) => straps[id].setAttribute('d', dL));
+      ['idStrapRBack', 'idStrapR', 'idStrapRSheen'].forEach((id) => straps[id].setAttribute('d', dR));
     };
 
     apply();
