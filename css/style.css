@@ -69,7 +69,7 @@ body {
 .container {
   max-width: 640px;
   margin: 0 auto;
-  padding: 80px 24px;
+  padding: 24px 24px 80px;
 }
 
 a {
@@ -82,68 +82,9 @@ a:hover {
   color: var(--link-hover);
 }
 
-.header {
-  margin-bottom: 24px;
-  position: relative;
-  animation: rise-in 0.7s ease both;
-}
-
-.greeting { animation: rise-in 0.7s ease 0.08s both; }
-.name { animation: rise-in 0.7s ease 0.14s both; }
-.tagline { animation: rise-in 0.7s ease 0.2s both; }
-.vibe-check { animation: rise-in 0.7s ease 0.26s both; }
-.profile-img { animation: rise-in 0.7s ease both; }
-
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.header-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.header-text {
-  flex: 1;
-}
-
-.greeting {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-.name {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.initials {
-  display: inline-block;
-  font-size: 12px;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  padding: 2px 6px;
-  border-radius: 4px;
-  margin-left: 8px;
-  font-weight: 500;
-}
-
-.tagline {
-  color: var(--text-secondary);
-  font-size: 15px;
-}
-
-.vibe-check {
-  font-size: 12px;
-  color: var(--spotify-green);
-  margin-top: 4px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
 .status-dot {
@@ -152,6 +93,7 @@ a:hover {
   background: var(--spotify-green);
   border-radius: 50%;
   animation: pulse-dot 2s infinite;
+  flex-shrink: 0;
 }
 
 @keyframes pulse-dot {
@@ -159,34 +101,24 @@ a:hover {
   50% { opacity: 0.5; }
 }
 
-.profile-img {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-.profile-img:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 30px rgba(29, 185, 84, 0.4);
-}
-
 .social-links {
   display: flex;
+  justify-content: center;
   gap: 16px;
   margin-bottom: 48px;
-  margin-top: 16px;
+  margin-top: 8px;
+}
+
+.id-hero {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
 }
 
 .id-stage {
-  position: fixed;
-  top: 0;
-  right: max(8px, calc((100vw - 640px) / 2 - 230px));
-  width: 260px;
-  height: min(560px, 100vh);
+  position: relative;
+  width: 280px;
+  height: 500px;
   z-index: 40;
   pointer-events: none;
   perspective: 900px;
@@ -203,10 +135,10 @@ a:hover {
 
 .id-hanger {
   position: absolute;
-  top: 118px;
+  top: 108px;
   left: 50%;
-  width: 180px;
-  margin-left: -90px;
+  width: 204px;
+  margin-left: -102px;
   transform-origin: 50% 0;
   will-change: transform;
 }
@@ -260,11 +192,12 @@ a:hover {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 180px;
-  height: 286px;
-  padding: 22px 14px 14px;
+  width: 204px;
+  height: 348px;
+  padding: 22px 14px 12px;
   border-radius: 16px;
   overflow: hidden;
+  text-align: left;
   color: #f3f3f3;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 22%),
@@ -311,8 +244,16 @@ a:hover {
   animation: id-sheen 5.5s ease-in-out infinite;
 }
 
+.id-motto {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-align: center;
+  opacity: 0.62;
+}
+
 .id-photo-wrap {
-  margin-top: 10px;
+  margin-top: 8px;
   height: 148px;
   border-radius: 8px;
   overflow: hidden;
@@ -329,15 +270,13 @@ a:hover {
 }
 
 .id-meta {
-  margin-top: 12px;
-  text-align: left;
+  margin-top: 10px;
 }
 
-.id-kicker {
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.55;
+.id-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .id-name {
@@ -345,35 +284,44 @@ a:hover {
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
-  margin-top: 4px;
+}
+
+.id-initials {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  opacity: 0.7;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+:root[data-theme="light"] .id-initials {
+  border-color: rgba(0, 0, 0, 0.16);
 }
 
 .id-role {
-  font-size: 11px;
-  color: var(--spotify-green);
+  font-size: 12px;
+  color: var(--text-secondary);
   margin-top: 3px;
 }
 
-.id-loc {
+.id-vibe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
-  opacity: 0.62;
+  color: var(--spotify-green);
+  margin-top: 6px;
 }
 
-.id-bar {
-  display: block;
-  height: 28px;
-  margin-top: auto;
-  border-radius: 3px;
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0 1px,
-    transparent 1px 3px,
-    currentColor 3px 5px,
-    transparent 5px 6px,
-    currentColor 6px 7px,
-    transparent 7px 10px
-  );
-  opacity: 0.28;
+.id-quote {
+  margin-top: 10px;
+  font-size: 10px;
+  line-height: 1.4;
+  font-style: italic;
+  opacity: 0.62;
 }
 
 @keyframes id-sheen {
@@ -381,40 +329,21 @@ a:hover {
   50% { transform: translateX(18%); }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 480px) {
   .id-stage {
-    right: 0;
-    width: 210px;
-  }
-}
-
-@media (max-width: 720px) {
-  .id-stage {
-    width: 148px;
-    height: 340px;
-    right: -12px;
-    opacity: 0.96;
+    width: 240px;
+    height: 460px;
   }
 
   .id-hanger {
-    width: 118px;
-    margin-left: -59px;
-    top: 86px;
+    width: 186px;
+    margin-left: -93px;
+    top: 96px;
   }
 
   .id-card {
-    width: 118px;
-    height: 188px;
-    padding: 16px 10px 10px;
-    border-radius: 12px;
-  }
-
-  .id-photo-wrap {
-    height: 88px;
-  }
-
-  .id-name {
-    font-size: 12px;
+    width: 186px;
+    height: 328px;
   }
 }
 
@@ -1128,11 +1057,6 @@ footer {
 @media (max-width: 480px) {
   .container {
     padding: 48px 20px;
-  }
-
-  .header-content {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .work-header {
