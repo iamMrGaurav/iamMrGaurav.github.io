@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stage = document.querySelector('.id-stage');
   const hanger = document.getElementById('idHanger');
   const idGrab = document.getElementById('idGrab');
-  const strapIds = ['idStrapLBack', 'idStrapRBack', 'idStrapL', 'idStrapR', 'idStrapLSheen', 'idStrapRSheen'];
+  const strapIds = ['idStrapLBack', 'idStrapRBack', 'idStrapL', 'idStrapR', 'idStrapLStitch', 'idStrapRStitch', 'idStrapLSheen', 'idStrapRSheen'];
   const straps = Object.fromEntries(strapIds.map((id) => [id, document.getElementById(id)]));
   const clip = stage ? stage.querySelector('.id-clip') : null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -108,6 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let vx = 0;
     let vy = 0;
     let dragging = false;
+    let hovering = false;
+    let running = false;
+    let targetAngle = 0;
+    let targetX = 0;
+    let targetY = 0;
     let lastPX = 0;
     let lastPY = 0;
     let lastT = performance.now();
@@ -123,46 +128,112 @@ document.addEventListener('DOMContentLoaded', () => {
       const cx = (clipBox.left + clipBox.width / 2 - stageBox.left) * sx;
       const cy = (clipBox.top + clipBox.height / 2 - stageBox.top) * sy;
       const sag = 22 + Math.max(0, y) * 0.16;
+      const swish = angle * 36 + x * 0.12;
       const left = 78;
       const right = 202;
-      const dL = `M ${left} 8 Q ${(left + cx) / 2 - 18} ${(cy / 2) + sag} ${cx} ${cy}`;
-      const dR = `M ${right} 8 Q ${(right + cx) / 2 + 18} ${(cy / 2) + sag} ${cx} ${cy}`;
-      ['idStrapLBack', 'idStrapL', 'idStrapLSheen'].forEach((id) => straps[id].setAttribute('d', dL));
-      ['idStrapRBack', 'idStrapR', 'idStrapRSheen'].forEach((id) => straps[id].setAttribute('d', dR));
+      const dL = `M ${left} 8 Q ${(left + cx) / 2 - 18 + swish} ${(cy / 2) + sag} ${cx} ${cy}`;
+      const dR = `M ${right} 8 Q ${(right + cx) / 2 + 18 + swish} ${(cy / 2) + sag} ${cx} ${cy}`;
+      ['idStrapLBack', 'idStrapL', 'idStrapLStitch', 'idStrapLSheen'].forEach((id) => straps[id].setAttribute('d', dL));
+      ['idStrapRBack', 'idStrapR', 'idStrapRStitch', 'idStrapRSheen'].forEach((id) => straps[id].setAttribute('d', dR));
     };
 
     apply();
 
     if (!reduceMotion) {
+      const REST_EPS = 0.0015;
+
+      const settle = () => {
+        angle = 0;
+        vel = 0;
+        x = 0;
+        y = 0;
+        vx = 0;
+        vy = 0;
+        apply();
+      };
+
       const tick = (now) => {
         const dt = Math.min(32, now - lastT) / 16.67;
         lastT = now;
-        const t = now / 1000;
 
         if (!dragging) {
-          const idle = Math.sin(t * 0.85) * 0.0024;
-          vel += (-0.016 * angle + idle) * dt;
-          vel *= Math.pow(0.978, dt);
+          const aAccel = (targetAngle - angle) * 0.09 - vel * 0.16;
+          vel += aAccel * dt;
           angle += vel * dt;
-          vx *= Math.pow(0.9, dt);
-          vy *= Math.pow(0.9, dt);
+
+          const xAccel = (targetX - x) * 0.07 - vx * 0.18;
+          vx += xAccel * dt;
           x += vx * dt;
+
+          const yAccel = (targetY - y) * 0.07 - vy * 0.2;
+          vy += yAccel * dt;
           y += vy * dt;
-          x += (0 - x) * 0.06 * dt;
-          y += (0 - y) * 0.08 * dt;
         }
 
         apply();
+
+        const atRest = !dragging && !hovering
+          && Math.abs(angle) < REST_EPS && Math.abs(vel) < REST_EPS
+          && Math.abs(x) < 0.05 && Math.abs(vx) < 0.05
+          && Math.abs(y) < 0.05 && Math.abs(vy) < 0.05;
+
+        if (atRest) {
+          settle();
+          running = false;
+          return;
+        }
+
         requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+
+      const startLoop = () => {
+        if (running) return;
+        running = true;
+        lastT = performance.now();
+        requestAnimationFrame(tick);
+      };
+
+      const updateTargetFromPointer = (clientX, clientY) => {
+        const box = idGrab.getBoundingClientRect();
+        const ox = (clientX - (box.left + box.width / 2)) / (box.width / 2);
+        const oy = (clientY - box.top) / box.height;
+        targetAngle = Math.max(-0.4, Math.min(0.4, ox * 0.4));
+        targetX = Math.max(-40, Math.min(40, ox * 26));
+        targetY = Math.max(-10, Math.min(30, oy * 18));
+      };
+
+      startLoop();
+
+      idGrab.addEventListener('mouseenter', (event) => {
+        if (dragging) return;
+        hovering = true;
+        updateTargetFromPointer(event.clientX, event.clientY);
+        startLoop();
+      });
+
+      idGrab.addEventListener('mousemove', (event) => {
+        if (dragging) return;
+        hovering = true;
+        updateTargetFromPointer(event.clientX, event.clientY);
+        startLoop();
+      });
+
+      idGrab.addEventListener('mouseleave', () => {
+        hovering = false;
+        targetAngle = 0;
+        targetX = 0;
+        targetY = 0;
+        startLoop();
+      });
 
       idGrab.addEventListener('pointerdown', (event) => {
         dragging = true;
+        hovering = false;
         idGrab.classList.add('is-pulling');
         lastPX = event.clientX;
         lastPY = event.clientY;
         idGrab.setPointerCapture(event.pointerId);
+        startLoop();
       });
 
       idGrab.addEventListener('pointermove', (event) => {
@@ -177,12 +248,16 @@ document.addEventListener('DOMContentLoaded', () => {
         vy = dy;
         angle = Math.max(-0.55, Math.min(0.55, x * 0.006 + vx * 0.008));
         vel = vx * 0.004;
+        apply();
       });
 
-      const release = () => {
+      const release = (event) => {
         if (!dragging) return;
         dragging = false;
         idGrab.classList.remove('is-pulling');
+        hovering = true;
+        updateTargetFromPointer(event.clientX, event.clientY);
+        startLoop();
       };
 
       idGrab.addEventListener('pointerup', release);

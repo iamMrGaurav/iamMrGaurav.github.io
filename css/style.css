@@ -133,6 +133,11 @@ a:hover {
   filter: drop-shadow(1px 10px 8px rgba(0, 0, 0, 0.45));
 }
 
+.id-strap-stitch {
+  stroke: rgba(255, 255, 255, 0.22);
+  opacity: 0.55;
+}
+
 .id-hanger {
   position: absolute;
   top: 108px;
