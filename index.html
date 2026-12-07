@@ -23,16 +23,28 @@
     <aside class="id-stage" aria-label="Hanging identity card">
       <svg class="id-rope" viewBox="0 0 280 540" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <defs>
-          <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#1b1b1b"/>
-            <stop offset="0.42" stop-color="#3f3f3f"/>
-            <stop offset="0.5" stop-color="#9a9a9a"/>
-            <stop offset="0.58" stop-color="#3f3f3f"/>
-            <stop offset="1" stop-color="#1b1b1b"/>
+          <pattern id="webbing" patternUnits="userSpaceOnUse" width="22" height="96">
+            <image href="images/lanyard-webbing.png" width="22" height="96" preserveAspectRatio="none"/>
+          </pattern>
+          <linearGradient id="strapEdge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0a0a0a"/>
+            <stop offset="0.5" stop-color="#3a3a3c"/>
+            <stop offset="1" stop-color="#0a0a0a"/>
+          </linearGradient>
+          <linearGradient id="strapSheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="rgba(255,255,255,0)"/>
+            <stop offset="0.45" stop-color="rgba(255,255,255,0.28)"/>
+            <stop offset="0.55" stop-color="rgba(255,255,255,0.05)"/>
+            <stop offset="1" stop-color="rgba(255,255,255,0)"/>
           </linearGradient>
         </defs>
-        <path id="idStrapL" fill="none" stroke="url(#strapShade)" stroke-width="15" stroke-linecap="round"/>
-        <path id="idStrapR" fill="none" stroke="url(#strapShade)" stroke-width="15" stroke-linecap="round"/>
+        <path id="idStrapLBack" fill="none" stroke="url(#strapEdge)" stroke-width="26" stroke-linecap="round"/>
+        <path id="idStrapRBack" fill="none" stroke="url(#strapEdge)" stroke-width="26" stroke-linecap="round"/>
+        <path id="idStrapL" fill="none" stroke="url(#webbing)" stroke-width="20" stroke-linecap="butt"/>
+        <path id="idStrapR" fill="none" stroke="url(#webbing)" stroke-width="20" stroke-linecap="butt"/>
+        <path id="idStrapLSheen" fill="none" stroke="url(#strapSheen)" stroke-width="8" stroke-linecap="round"/>
+        <path id="idStrapRSheen" fill="none" stroke="url(#strapSheen)" stroke-width="8" stroke-linecap="round"/>
+        <rect class="id-strap-join" x="118" y="-2" width="44" height="16" rx="3" fill="url(#webbing)" stroke="#1a1a1a" stroke-width="1"/>
       </svg>
       <div class="id-hanger" id="idHanger">
         <div class="id-clip" aria-hidden="true">
